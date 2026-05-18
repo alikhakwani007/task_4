@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+      width:100%;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 40px;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      color:#2796d2;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .logo i{
+      font-size:40px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:50px;
+      list-style:none;
+    }
+
+    .nav-links li a{
+      text-decoration:none;
+      color:#666;
+      font-size:20px;
+      padding-bottom:10px;
+      transition:0.3s;
+    }
+
+    .nav-links li a:hover{
+      color:#11b5c9;
+      border-bottom:3px solid #11b5c9;
+    }
+
+    .active{
+      color:#11b5c9 !important;
+      border-bottom:3px solid #11b5c9;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .hero{
+      width:100%;
+      height:200px;
+
+      background-image:url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop");
+
+      background-position:center;
+      background-size:cover;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(255,255,255,0.15);
+    }
+
+    /* ================= SEARCH BOX ================= */
+
+    .search-box{
+      width:400px;
+      display:flex;
+      position:relative;
+      z-index:2;
+    }
+
+    .search-box input{
+      flex:1;
+      padding:15px;
+      border:none;
+      outline:none;
+      font-size:20px;
+      color:#0097a7;
+    }
+
+    .search-btn{
+      width:80px;
+      border:none;
+      background:#0097a7;
+      color:white;
+      font-size:32px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .search-btn:hover{
+      background:#007c89;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .navbar{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        gap:25px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero{
+        height:400px;
+        padding:20px;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+      .search-box input{
+        padding:18px;
+        font-size:18px;
+      }
+
+      .search-btn{
+        width:90px;
+        font-size:24px;
+      }
+
+    }
+
+    @media(max-width:500px){
+
+      .logo{
+        font-size:20px;
+      }
+
+      .nav-links li a{
+        font-size:17px;
+      }
+
+      .hero{
+        height:300px;
+      }
+
+      .search-box input{
+        font-size:16px;
+      }
+
+    }
+
+    .photos-section{
+      width:95%;
+      margin:50px auto;
+    }
+/* 
+    -------------form section */
+
+    .contact-section{
+      width:100%;
+      padding:10px 18px 40px;
+    }
+
+    .container{
+      display:flex;
+      justify-content:space-between;
+      gap:35px;
+      align-items:flex-start;
+    }
+
+    /* LEFT SIDE */
+
+    .contact-form{
+      width:33%;
+    }
+
+    .contact-form h1{
+      font-size:44px;
+      color:#0097a7;
+      margin-bottom:70px;
+      font-weight:700;
+    }
+
+    .input-box{
+      width:100%;
+      margin-bottom:26px;
+      position:relative;
+    }
+
+    .input-box input,
+    .input-box textarea,
+    .input-box select{
+      width:100%;
+      border:1px solid #c8c8c8;
+      background:#ececec;
+      padding:18px 26px;
+      font-size:22px;
+      color:#0097a7;
+      outline:none;
+    }
+
+    .input-box textarea{
+      height:310px;
+      resize:none;
+    }
+
+    .input-box select{
+      appearance:none;
+      color:#0097a7;
+    }
+
+    .select-icon{
+      position:absolute;
+      right:25px;
+      top:50%;
+      transform:translateY(-50%);
+      width:52px;
+      height:52px;
+      border:1px solid #bdbdbd;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:#9e9e9e;
+      pointer-events:none;
+      background:#ececec;
+    }
+
+    /* CENTER */
+
+    .address{
+      width:30%;
+    }
+
+    .address h1{
+      font-size:44px;
+      color:#0097a7;
+      margin-bottom:65px;
+      font-weight:700;
+    }
+
+    .address p{
+      font-size:18px;
+      line-height:1.8;
+      color:#8e8e8e;
+      margin-bottom:70px;
+    }
+
+    .address-info{
+      font-size:24px;
+      color:#8e8e8e;
+      line-height:1.4;
+      margin-bottom:40px;
+    }
+
+    .contact-info{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:25px;
+      color:#8e8e8e;
+      font-size:18px;
+    }
+
+    .contact-info i{
+      font-size:22px;
+    }
+
+    /* RIGHT SIDE */
+
+    .location{
+      width:33%;
+    }
+
+    .location h1{
+      font-size:44px;
+      color:#0097a7;
+      margin-bottom:45px;
+      font-weight:700;
+    }
+
+    .map{
+      width:100%;
+      height:640px;
+      overflow:hidden;
+    }
+
+    .map iframe{
+      width:100%;
+      height:100%;
+      border:0;
+    }
+
+    @media(max-width:1200px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .contact-form,
+      .address,
+      .location{
+        width:100%;
+      }
+
+    }
+
+    .team-section{
+      width:100%;
+      padding:35px 7px;
+    }
+
+    .team-container{
+      display:flex;
+      justify-content:space-between;
+      gap:36px;
+      flex-wrap:nowrap;
+    }
+
+    .team-card{
+      width:23.5%;
+    }
+
+    .team-card img{
+      width:100%;
+      height:245px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .team-card h2{
+      color:#0097a7;
+      font-size:30px;
+      font-weight:300;
+      margin-top:18px;
+      margin-bottom:22px;
+    }
+
+    .team-card h3{
+      color:#c45d99;
+      font-size:21px;
+      font-weight:300;
+      margin-bottom:20px;
+    }
+
+    .team-card p{
+      color:#8d8d8d;
+      font-size:14px;
+      line-height:1.4;
+      margin-bottom:22px;
+    }
+
+    .social-icons{
+      display:flex;
+      gap:16px;
+    }
+
+    .social-icons a{
+      width:62px;
+      height:62px;
+      background:#f5f5f5;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#5f6770;
+      font-size:28px;
+      transition:0.3s;
+    }
+
+    .social-icons a:hover{
+      background:#0097a7;
+      color:#fff;
+    }
+
+    @media(max-width:1400px){
+
+      .team-card{
+        width:48%;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .team-card{
+        width:100%;
+      }
+
+      .team-card h2{
+        font-size:40px;
+      }
+
+      .team-card h3{
+        font-size:28px;
+      }
+
+      .team-card p{
+        font-size:22px;
+      }
+
+    }
+
+     /* General Reset */
+
+      .footer{
+      width:100%;
+      background:#ececec;
+      padding:70px 120px 40px;
+    }
+
+    .footer-container{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .footer-left{
+      width:38%;
+    }
+
+    .footer-left h2,
+    .footer-links h2{
+      color:#0097a7;
+      font-size:18px;
+      margin-bottom:15px;
+      font-weight:700;
+    }
+
+    .footer-left p{
+      color:#8d8d8d;
+      font-size:18px;
+      line-height:1.2;
+    }
+
+    .footer-left p span{
+      color:#2b6cff;
+    }
+
+    .footer-links{
+      width:20%;
+    }
+
+    .footer-links ul{
+      list-style:none;
+    }
+
+    .footer-links ul li{
+      margin-bottom:10px;
+    }
+
+    .footer-links ul li a{
+      text-decoration:none;
+      color:#8d8d8d;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .footer-links ul li a:hover{
+      color:#0097a7;
+    }
+
+    .footer-right{
+      width:25%;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+    }
+
+    .social-icons{
+      display:flex;
+      gap:12px;
+      margin-bottom:30px;
+    }
+
+    .social-icons a{
+      width:40px;
+      height:40px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      color:#8d8d8d;
+      font-size:18px;
+    }
+
+    .footer-policy{
+      text-align:right;
+    }
+
+    .footer-policy a{
+      display:block;
+      margin-bottom:25px;
+      text-decoration:none;
+      color:#8d8d8d;
+      font-size:14px;
+    }
+
+    .footer-bottom{
+      margin-top:60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .footer-bottom p{
+      color:#8d8d8d;
+      font-size:16px;
+    }
+
+    .designer{
+      color:#8d8d8d;
+      font-size:16px;
+    }
+
+    @media(max-width:1200px){
+      .footer{
+        padding:60px 40px;
+      }
+    }
+
+    @media(max-width:900px){
+      .footer-container{
+        flex-direction:column;
+        gap:50px;
+      }
+
+      .footer-left,
+      .footer-links,
+      .footer-right{
+        width:100%;
+      }
+
+      .footer-right{
+        align-items:flex-start;
+      }
+
+      .footer-policy{
+        text-align:left;
+      }
+
+      .footer-bottom{
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+      }
+    }
+
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+
+    <div class="logo">
+      <i class="fa-solid fa-film"></i>
+      <h1>Catalog-Z</h1>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="task.html">Photos</a></li>
+      <li><a href="videos.html">Videos</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <section class="hero">
+
+    <!-- <div class="search-box">
+
+      <input type="text" placeholder="Search">
+
+      <button class="search-btn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div> -->
+
+  </section>
+
+  <section class="contact-section">
+
+    <div class="container">
+
+      <!-- LEFT -->
+
+      <div class="contact-form">
+
+        <h1>Contact Page</h1>
+
+        <div class="input-box">
+          <input type="text" placeholder="Name">
+        </div>
+
+        <div class="input-box">
+          <input type="email" placeholder="Email">
+        </div>
+
+        <div class="input-box">
+
+          <select>
+            <option>Subject</option>
+            <option>Web Design</option>
+            <option>Development</option>
+            <option>Support</option>
+          </select>
+
+          <div class="select-icon">
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+
+        </div>
+
+        <div class="input-box">
+          <textarea placeholder="Message"></textarea>
+        </div>
+
+      </div>
+
+      <!-- CENTER -->
+
+      <div class="address">
+
+        <h1>Our Address</h1>
+
+        <p>
+          Quisque eleifend mi et nisi eleifend pretium.
+          Duis porttitor accumsan arcu id rhoncus.
+          Praesent fermentum venenatis ipsum, eget
+          vestibulum purus.
+        </p>
+
+        <p>
+          Nulla ut scelerisque elit, in fermentum ante.
+          Aliquam congue mattis erat, eget iaculis enim
+          posuere nec. Quisque risus turpis, tempus in iaculis.
+        </p>
+
+        <div class="address-info">
+          120-240 Fusce eleifend varius tempus <br>
+          Duis consectetur at ligula 10660
+        </div>
+
+        <div class="contact-info">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Email: info@company.com</span>
+        </div>
+
+        <div class="contact-info">
+          <i class="fa-solid fa-phone"></i>
+          <span>Tel: 010-020-0340</span>
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="location">
+
+        <h1>Our Location</h1>
+
+        <div class="map">
+
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14689.724750710865!2d-43.4821857!3d-22.8751136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bdcfb4ec3b33b%3A0x57ef52d58a3b1618!2sBangu%2C%20Rio%20de%20Janeiro%20-%20State%20of%20Rio%20de%20Janeiro%2C%20Brazil!5e0!3m2!1sen!2s!4v1717250213000!5m2!1sen!2s"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section> 
+
+  <section class="team-section">
+
+    <div class="team-container">
+
+      <!-- CARD 1 -->
+
+      <div class="team-card">
+
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <h2>Ryan White</h2>
+
+        <h3>Chief Executive Officer</h3>
+
+        <p>
+          Mauris ante tellus, feugiat nec metus non,
+          bibendum semper velit. Praesent laoreet urna
+          id tristique fermentum. Morbi venenatis dui
+          quis diam mollis pellentesque.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="team-card">
+
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <h2>Catherine Pinky</h2>
+
+        <h3>Chief Marketing Officer</h3>
+
+        <p>
+          Sed faucibus nec velit finibus accumsan.
+          Sed varius augue et leo pharetra, in varius
+          lacus eleifend. Quisque ut eleifend lacus.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="team-card">
+
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <h2>Johnny Brief</h2>
+
+        <h3>Accounting Executive</h3>
+
+        <p>
+          Sed faucibus nec velit finibus accumsan.
+          Sed varius augue et leo pharetra, in varius
+          lacus eleifend. Quisque ut eleifend lacus.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="team-card">
+
+        <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <h2>George Nelson</h2>
+
+        <h3>Creative Art Director #C69</h3>
+
+        <p>
+          Nunc convallis facilisis congue. Curabitur
+          gravida rutrum justo sed pulvinar.
+          Pellentesque ac ante in erat bibendum
+          dignissim.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <!-- Left -->
+      <div class="footer-left">
+        <h2>About Catalog-Z</h2>
+
+        <p>
+          Catalog-Z is free <span>Bootstrap 5</span> Alpha 2 HTML
+          Template for video and photo websites. You can freely use this
+          TemplateMo layout for a front-end integration with any kind
+          of CMS website.
+        </p>
+      </div>
+
+      <!-- Center -->
+      <div class="footer-links">
+        <h2>Our Links</h2>
+
+        <ul>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Our Company</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Right -->
+      <div class="footer-right">
+
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+
+        <div class="footer-policy">
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright 2020 Catalog-Z Company. All rights reserved.</p>
+
+      <div class="designer">
+        Designed by TemplateMo
+      </div>
+    </div>
+
+  </footer>
+</section>
+</body>
+</html>
